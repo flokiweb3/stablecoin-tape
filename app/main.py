@@ -369,7 +369,7 @@ async def snapshot() -> JSONResponse:
         return JSONResponse(
             {
                 "error": "key_not_configured",
-                "message": "COINGECKO_API_KEY is not set on the server. Add it in the Render dashboard under Environment, then the service will redeploy.",
+                "message": "COINGECKO_API_KEY is not set on the server. Add it in your host's environment variables and redeploy.",
             },
             status_code=503,
         )

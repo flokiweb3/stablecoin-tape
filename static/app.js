@@ -122,8 +122,17 @@ async function load() {
   const pill = $("#live");
   try {
     const r = await fetch("/api/snapshot", { cache: "no-store" });
-    if (!r.ok) throw new Error((await r.json()).detail || r.status);
-    const d = await r.json();
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (d.error === "key_not_configured") {
+        showBanner(d.message || "COINGECKO_API_KEY is not set on the server. Add it in your host's environment variables and redeploy.");
+        pill.className = "pill err";
+        pill.querySelector("span").textContent = "key not configured";
+        return;
+      }
+      throw new Error(d.message || d.error || String(r.status));
+    }
+    showBanner();
     renderKpis(d); renderGlobal(d); renderVenues(d); renderInsight(d); renderTape(d);
     $("#updated").textContent = d.generated_at.replace("T", " ").replace("Z", " UTC");
     pill.className = "pill ok"; pill.querySelector("span").textContent = `live · ${REFRESH_MS / 1000}s refresh`;

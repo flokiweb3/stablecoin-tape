@@ -90,6 +90,24 @@ Anything computed by the app (shares, ratios, sums, flags) is labelled as our ca
 - Fonts (Inter, JetBrains Mono, SIL OFL 1.1) are self-hosted in `static/fonts/`.
 - In the pools table, "Base token 24h" is the 24h price change of the pool's first token (e.g. SOL in SOL/USDC).
 
+
+## Deploy on Vercel (recommended free host)
+
+The app is a normal FastAPI project (`app.main:app`). On Vercel it is detected automatically and served as a single [Vercel Function](https://vercel.com/kb/guide/ship-a-fastapi-app-on-vercel) (Fluid compute). Local `uvicorn` and the Render `render.yaml` are unchanged.
+
+A `vercel.json` and `[tool.vercel]` in `pyproject.toml` only tell Vercel which module to load and what to leave out of the function bundle. They do not affect local or Render starts.
+
+**You need to sign in and paste the API key yourself.** This box cannot create a Vercel account or set secrets.
+
+1. Open [vercel.com/signup](https://vercel.com/signup) and sign up with **GitHub** (official account docs: email or a Git provider, including GitHub). Hobby is Vercel's free plan ($0/mo). Official pages describe no payment step at signup; a card is asked for when you [upgrade to Pro](https://vercel.com/docs/plans/hobby#upgrading-to-pro). If a card is ever requested at signup, stop and tell us.
+2. Import the repo at [vercel.com/new](https://vercel.com/new): pick `flokiweb3/stablecoin-tape`, branch `main`. Framework should be detected as FastAPI / Python. Leave the build and start commands empty (Vercel does not use `uvicorn` here).
+3. Before or right after the first deploy, open the project's **Settings → Environment Variables**. Add `COINGECKO_API_KEY` as a **Secret**, for Production (and Preview if you want preview deploys to work). Redeploy after saving so the key is picked up.
+4. The live URL will look like `https://stablecoin-tape.vercel.app` (or a name Vercel assigns). `/api/health` should return 200 even before the key is set; `/api/snapshot` and the page show "key not configured" until the secret is in place.
+
+Hobby usage is capped, not billed. If you hit the included limits, official docs say the project is paused until the period resets — you are not charged. First visits after idle can be a cold start of a few seconds while the function talks to CoinGecko.
+
+The Vercel CLI (`npx vercel`) can deploy and manage env vars after you run `vercel login` on this box. Do not paste the key into chat; set it in the Vercel dashboard (or at a `vercel env add` prompt that only you type into).
+
 ## Project layout
 
 ```

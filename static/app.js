@@ -130,7 +130,13 @@ async function load() {
         pill.querySelector("span").textContent = "key not configured";
         return;
       }
-      throw new Error(d.message || d.error || String(r.status));
+      if (d.error === "upstream_auth_failed") {
+        showBanner(d.message || "CoinGecko rejected the API key (HTTP 401). Check that COINGECKO_API_KEY is the correct Pro/Analyst key, with no extra spaces, quotes, or newlines, then redeploy.");
+        pill.className = "pill err";
+        pill.querySelector("span").textContent = "key rejected";
+        return;
+      }
+      throw new Error(d.message || d.error || d.detail || String(r.status));
     }
     showBanner();
     renderKpis(d); renderGlobal(d); renderVenues(d); renderInsight(d); renderTape(d);

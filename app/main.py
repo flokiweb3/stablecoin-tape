@@ -40,10 +40,33 @@ def _load_dotenv() -> None:
         os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
+def _clean_secret(value: str | None) -> str:
+    """Strip whitespace and a single layer of surrounding quotes from an env value."""
+    v = (value or "").strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in ""'":
+        v = v[1:-1].strip()
+    return v
+
+
 _load_dotenv()
-API_KEY = os.environ.get("COINGECKO_API_KEY", "")
+API_KEY = _clean_secret(os.environ.get("COINGECKO_API_KEY"))
+
+class UpstreamAuthFailed(Exception):
+    """CoinGecko rejected the API key (HTTP 401)."""
+
 
 app = FastAPI(title="Stablecoin Tape", docs_url=None, redoc_url=None)
+
+
+@app.exception_handler(UpstreamAuthFailed)
+async def _upstream_auth_failed(_request, _exc: UpstreamAuthFailed) -> JSONResponse:
+    return JSONResponse(
+        {
+            "error": "upstream_auth_failed",
+            "message": "CoinGecko rejected the API key (HTTP 401). Check that COINGECKO_API_KEY is the correct Pro/Analyst key, with no extra spaces, quotes, or newlines, then redeploy.",
+        },
+        status_code=502,
+    )
 
 # ---------------------------------------------------------------- cache ----
 _cache: dict[str, tuple[float, Any]] = {}
@@ -80,6 +103,8 @@ async def cg(path: str, params: dict | None = None, ttl: int = 60) -> Any:
         try:
             _stats["upstream_calls"] += 1
             r = await client().get(path, params=params)
+            if r.status_code == 401:
+                raise UpstreamAuthFailed()
             r.raise_for_status()
             data = r.json()
             _cache[key] = (time.time(), data)

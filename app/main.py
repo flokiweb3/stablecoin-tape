@@ -109,6 +109,8 @@ async def cg(path: str, params: dict | None = None, ttl: int = 60) -> Any:
             data = r.json()
             _cache[key] = (time.time(), data)
             return data
+        except UpstreamAuthFailed:
+            raise
         except Exception as exc:  # never include headers (key) in errors
             _stats["errors"] += 1
             if hit:

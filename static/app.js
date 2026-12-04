@@ -1,6 +1,7 @@
 // Stablecoin Tape frontend. Talks only to our own backend (/api/snapshot).
 // The CoinGecko API key never reaches the browser.
-const REFRESH_MS = 30000;
+// ?refresh=N (seconds, min 10) overrides the default 30 s refresh
+const REFRESH_MS = Math.max(10, Number(new URLSearchParams(location.search).get("refresh")) || 30) * 1000;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -116,7 +117,7 @@ async function load() {
     const d = await r.json();
     renderKpis(d); renderGlobal(d); renderVenues(d); renderInsight(d); renderTape(d);
     $("#updated").textContent = d.generated_at.replace("T", " ").replace("Z", " UTC");
-    pill.className = "pill ok"; pill.querySelector("span").textContent = "live · 30s refresh";
+    pill.className = "pill ok"; pill.querySelector("span").textContent = `live · ${REFRESH_MS / 1000}s refresh`;
     document.body.dataset.ready = "1";
   } catch (e) {
     pill.className = "pill err"; pill.querySelector("span").textContent = "error: " + e.message;

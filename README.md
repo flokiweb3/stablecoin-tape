@@ -25,7 +25,7 @@ Built from scratch starting **4 Dec 2026**, during the hackathon window (1–15 
 3. **Trade tape**: recent onchain swaps in the highest-volume USDC pool and USDT pool on Solana, linked to Solscan.
 4. **Float vs flow (our calculation)**: each stable's share of global market cap vs its share of Solana DEX volume, plus the share of its global supply minted on Solana. Clearly labelled as *our calculation, not a CoinGecko field*.
 5. **What this is / is not**: a short note on how to read it.
-6. Attribution ("Data provided by CoinGecko" / "On-chain data provided by GeckoTerminal") next to each data panel, plus a last-updated timestamp.
+6. Attribution next to each data panel using the official, unmodified CoinGecko and GeckoTerminal logos from the CoinGecko Brand Kit ("Data powered by" / "On-chain data powered by", linked per the attribution guide), plus a last-updated timestamp.
 
 ## Setup
 
@@ -83,6 +83,12 @@ Anything computed by the app (shares, ratios, sums, flags) is labelled as our ca
 - A USDT/USDC swap counts toward both tokens' volume, so volume shares overlap.
 - "% of global" above 100% (onchain supply value > reported market cap) is shown with a ⚑ flag.
 - Order-book venues (e.g. Manifest) may not report a reserve; shown as n/a.
+
+## Notes
+
+- Append `?refresh=10` to the URL for a faster refresh (minimum 10 s); default is 30 s.
+- Fonts (Inter, JetBrains Mono, SIL OFL 1.1) are self-hosted in `static/fonts/`.
+- In the pools table, "Base token 24h" is the 24h price change of the pool's first token (e.g. SOL in SOL/USDC).
 
 ## Project layout
 

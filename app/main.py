@@ -320,7 +320,7 @@ async def trade_tape(venues: dict, limit: int = 40) -> dict:
             if p["address"] not in [c["address"] for c in chosen]:
                 chosen.append(p)
     results = await asyncio.gather(
-        *[cg(f"/onchain/networks/{NETWORK}/pools/{p['address']}/trades", ttl=20) for p in chosen],
+        *[cg(f"/onchain/networks/{NETWORK}/pools/{p['address']}/trades", ttl=10) for p in chosen],
         return_exceptions=True,
     )
     sym_by_mint = {s["mint"]: s["symbol"] for s in venues["stables"]}

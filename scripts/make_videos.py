@@ -1,4 +1,4 @@
-"""Edit the real recordings (media/raw/*.mp4) into three silent 1920x1080 H.264 videos.
+"""Edit the real recordings (media/raw/*.mp4) into silent 1920x1080 H.264 videos (demo, post1, post2, post3).
 
 Cards and captions are rendered with Pillow in the dashboard's style; ffmpeg does the rest.
 No numbers appear on cards except the BUILDLOG lesson figures (observed 4 Dec 2026, 09:47 UTC);
@@ -262,6 +262,43 @@ def post2():
     S.append(seg_card("b06", 4.5, *card("b06", "SNAPSHOT, NOT SIGNAL", "Not financial advice. Just the data, side by side.",
         [], title_size=66, cta=HACK)))
     return concat(S, "stablecoin-tape-x-post2.mp4")
+
+REPO = "github.com/flokiweb3/stablecoin-tape"
+LIVE = "stablecoin-tape.vercel.app"
+
+def post3():
+    """Post 3: shipped. Uses media/raw/live-*.mp4, recorded from the deployed site with
+    `python scripts/record.py https://stablecoin-tape.vercel.app overview,insight,tape,repo live-`."""
+    S = []
+    S.append(seg_card("c01", 3.5, *card("c01", "BUILDING IN PUBLIC · SHIPPED", "Stablecoin Tape is live.",
+        ["Global stablecoin float vs where it trades on Solana. Real CoinGecko data."], title_size=96)))
+    S.append(seg_rec("c02", "live-overview", 0.3, 5, caption("c02", "LIVE · " + LIVE.upper(),
+        "Real CoinGecko data, refreshed live", "FastAPI on Vercel → cached CoinGecko Pro API → this page")))
+    S.append(seg_rec("c03", "live-insight", 0.1, 6.5, caption("c03", "FLOAT VS FLOW · OUR CALCULATION",
+        "Share of global market cap vs share of Solana DEX 24h volume", "not a CoinGecko field · not a signal")))
+    S.append(seg_rec("c04", "live-tape", TAPE_SS, 5.5, caption("c04", "LIVE TAPE",
+        "Recent Solana swaps in the busiest USDC and USDT pools")))
+    S.append(seg_rec("c05", "live-repo", 1.2, 5.5, caption("c05", "PUBLIC REPO",
+        "Code, README and BUILDLOG on GitHub", REPO)))
+    S.append(seg_card("c06", 5.5, *card("c06", "BUILT WITH", "CoinGecko API + Solana onchain data",
+        ["FastAPI backend with a cache. The API key stays on the server."],
+        rows=["/coins/categories  ·  /coins/markets",
+              "/coins/list?include_platform=true",
+              "/onchain/networks/solana/tokens/multi/{mints}",
+              "/onchain/simple/networks/solana/token_price/{mints}",
+              "/onchain/networks/solana/tokens/{mint}/pools  ·  …/pools/{pool}/trades"],
+        mono_rows=True, title_size=64)))
+    S.append(seg_card("c07", 6, *card("c07", "ONE HONEST LESSON", "Look-alike pools, fake liquidity.",
+        ["Sorted by liquidity, a “MONERO / USDC” pool reported a ~$8.06B reserve. USDC's total reserve across all Solana pools was ~$301M.",
+         "Fix: rank pools by 24h volume, and flag any pool claiming more than 2× its token's total reserve."],
+        foot="Observed 4 Dec 2026, 09:47 UTC · /onchain/networks/solana/tokens/{mint}/pools · details in BUILDLOG.md",
+        title_size=76, accent=AMBER)))
+    S.append(seg_card("c08", 5.5, *card("c08", "LIVE · LONG TAIL HACKATHON", "Try it. Read it. Build on it.",
+        [], rows=["Live   " + LIVE, "Repo   " + REPO, "Event  superteam.fun/earn/hackathon/long-tail"],
+        mono_rows=True, title_size=72, foot="Snapshot, not signal · Not financial advice · Data by CoinGecko API")))
+    return concat(S, "stablecoin-tape-x-post3.mp4")
+
+TAPE_SS = 19.0  # new rows arrive ~22.3s into the raw live-tape clip
 
 if __name__ == "__main__":
     which = sys.argv[1:] or ["demo", "post1", "post2"]

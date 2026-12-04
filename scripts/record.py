@@ -9,7 +9,12 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8787"
-ONLY = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
+ONLY = set(sys.argv[2].split(",")) if len(sys.argv) > 2 and sys.argv[2] else None
+# Optional 3rd arg: prefix for the raw clip names, e.g. "live-" so recordings of the deployed
+# site don't overwrite the local ones. The "repo" segment (public GitHub README page) only
+# runs when it is named explicitly in the 2nd arg.
+PREFIX = sys.argv[3] if len(sys.argv) > 3 else ""
+REPO_URL = "https://github.com/flokiweb3/stablecoin-tape"
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "media" / "raw"
 RAW.mkdir(parents=True, exist_ok=True)
@@ -55,7 +60,7 @@ async def scroll(page, sel, offset=24, ms=1400):
 class Rec:
     def __init__(self, page): self.page = page
     async def start(self, name):
-        self.name, self.frames = name, []
+        self.name, self.frames = PREFIX + name, []
         self.cdp = await self.page.context.new_cdp_session(self.page)
         def on(p):
             self.frames.append((p["metadata"]["timestamp"], p["data"]))
@@ -176,6 +181,21 @@ async def main():
             await hover(page, ".isnot div", 1, steps=30); await page.wait_for_timeout(1700)
             await hover(page, ".foot .attr", steps=30); await page.wait_for_timeout(2200)
             await r.stop()
+
+        if ONLY is not None and "repo" in ONLY:
+            gh = await ctx.new_page()
+            await gh.goto(REPO_URL, wait_until="networkidle"); await gh.wait_for_timeout(1500)
+            await gh.add_style_tag(content="html{scrollbar-width:none}::-webkit-scrollbar{display:none}")
+            await gh.mouse.move(1300, 420)
+            rr = Rec(gh)
+            await rr.start("repo")
+            await gh.wait_for_timeout(1400)
+            await hover(gh, "a[title='README.md']", steps=30); await gh.wait_for_timeout(900)
+            await scroll(gh, "article.markdown-body", 90, ms=1800); await gh.wait_for_timeout(1500)
+            y = await gh.evaluate("""() => { const h=[...document.querySelectorAll('article.markdown-body h2')]
+              .find(x => x.textContent.includes('Screenshots')); return h ? h.getBoundingClientRect().top + scrollY : 0; }""")
+            await scroll(gh, max(0, y - 160), ms=2000); await gh.wait_for_timeout(1800)
+            await rr.stop()
         await b.close()
 
 asyncio.run(main())

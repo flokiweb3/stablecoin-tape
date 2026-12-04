@@ -43,7 +43,7 @@ def _load_dotenv() -> None:
 def _clean_secret(value: str | None) -> str:
     """Strip whitespace and a single layer of surrounding quotes from an env value."""
     v = (value or "").strip()
-    if len(v) >= 2 and v[0] == v[-1] and v[0] in ""'":
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in {"'", '"'}:
         v = v[1:-1].strip()
     return v
 

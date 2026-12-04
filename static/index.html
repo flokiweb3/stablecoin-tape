@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stablecoin Tape · Global float vs Solana flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><span></span><span></span><span></span></div>
+    <div>
+      <h1>STABLECOIN<b>TAPE</b></h1>
+      <p class="sub">Global stablecoin float vs where it actually trades on Solana</p>
+    </div>
+  </div>
+  <div class="status">
+    <div class="pill" id="live"><i></i><span>connecting</span></div>
+    <div class="clock"><span class="k">UTC</span> <span id="clock">--:--:--</span></div>
+    <div class="clock"><span class="k">UPDATED</span> <span id="updated">--</span></div>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<main class="grid">
+  <section class="panel p-global">
+    <div class="ph"><h2><em>01</em> Global stablecoin market caps</h2><span class="tag">category: stablecoins</span></div>
+    <div class="tbl-wrap"><table id="global"><thead><tr>
+      <th>#</th><th>Stablecoin</th><th class="r">Market cap</th><th>Share of category</th><th class="r">Mcap 24h</th><th class="r">Price</th><th class="r">7d</th><th class="r">30d</th><th class="r">24h volume</th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="pf"><a href="https://www.coingecko.com/en/api?utm_source=stablecoin-tape&utm_medium=referral" target="_blank" rel="noopener">Data provided by CoinGecko</a><span>/coins/categories · /coins/markets</span></div>
+  </section>
+
+  <section class="panel p-insight">
+    <div class="ph"><h2><em>04</em> Float vs flow</h2><span class="tag warn">our calculation · not a CoinGecko field</span></div>
+    <p class="headline" id="headline"></p>
+    <div class="legend"><span><i class="lg-a"></i>Share of global market cap</span><span><i class="lg-b"></i>Share of Solana DEX 24h volume</span></div>
+    <div id="bars"></div>
+    <p class="method" id="method"></p>
+    <div class="pf"><span>Computed by Stablecoin Tape from CoinGecko market + onchain data</span></div>
+  </section>
+
+  <section class="panel p-venues">
+    <div class="ph"><h2><em>02</em> Solana venues · official mints</h2><span class="tag">network: solana</span></div>
+    <div class="tbl-wrap"><table id="venues"><thead><tr>
+      <th>Stable</th><th>Mint</th><th class="r">Price</th><th class="r">24h</th><th class="r">DEX vol 24h</th><th class="r">Liquidity</th><th class="r">Supply on Solana</th><th class="r">% of global</th><th>Top pool by 24h volume</th>
+    </tr></thead><tbody></tbody></table></div>
+    <h3 class="subh">Top pools by 24h volume</h3>
+    <div class="tbl-wrap"><table id="pools"><thead><tr>
+      <th>Pool</th><th>DEX</th><th>For</th><th class="r">Liquidity</th><th class="r">Volume 24h</th><th class="r">Txns 24h</th><th class="r">Price 24h</th><th>Address</th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="note" id="hidden-note"></p>
+    <div class="pf"><a href="https://www.geckoterminal.com?utm_source=stablecoin-tape&utm_medium=referral" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a><span>/coins/list?include_platform · /onchain/…/tokens/multi · /onchain/simple/…/token_price · /onchain/…/tokens/{mint}/pools</span></div>
+  </section>
+
+  <section class="panel p-tape">
+    <div class="ph"><h2><em>03</em> Trade tape</h2><span class="tag" id="tape-pools">—</span></div>
+    <div class="tape-head"><span>Time (UTC)</span><span>Pool</span><span>Swap</span><span class="r">USD</span><span>Tx</span></div>
+    <div id="tape"></div>
+    <div class="pf"><a href="https://www.geckoterminal.com?utm_source=stablecoin-tape&utm_medium=referral" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a><span>/onchain/networks/solana/pools/{pool}/trades</span></div>
+  </section>
+
+  <section class="panel p-note">
+    <div class="ph"><h2><em>05</em> What this is / is not</h2></div>
+    <div class="isnot">
+      <div><h4>This is</h4><ul>
+        <li>A snapshot of stablecoin supply and where it trades on Solana right now.</li>
+        <li>Live CoinGecko market data next to onchain pool and trade data.</li>
+        <li>A way to see that a big float and a busy venue are not the same thing.</li>
+      </ul></div>
+      <div><h4>This is not</h4><ul>
+        <li>A signal. A supply number on its own says nothing about direction.</li>
+        <li>Financial advice, a recommendation, or a forecast of any kind.</li>
+        <li>A peg monitor. Onchain prices can drift on thin pools.</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>Built for the Long Tail hackathon (Superteam × CoinGecko). Snapshot, not signal. Not financial advice.</div>
+  <div><a href="https://www.coingecko.com/en/api?utm_source=stablecoin-tape&utm_medium=referral" target="_blank" rel="noopener">Powered by CoinGecko API</a></div>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

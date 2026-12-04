@@ -1,5 +1,7 @@
 # Stablecoin Tape
 
+**Live demo:** [https://stablecoin-tape.vercel.app](https://stablecoin-tape.vercel.app)
+
 **Global stablecoin float vs where it actually trades on Solana.**
 
 A live, data-terminal dashboard that puts CoinGecko's global stablecoin market data next to
@@ -9,6 +11,11 @@ Built for the **Long Tail** hackathon (Superteam × CoinGecko), track: **Analyti
 Built from scratch starting **4 Dec 2026**, during the hackathon window (1–15 Dec 2026).
 
 > Snapshot, not signal. Not financial advice. No price predictions, no buy/sell calls.
+
+
+## Live demo
+
+The dashboard is live at [https://stablecoin-tape.vercel.app](https://stablecoin-tape.vercel.app).
 
 ## Screenshots
 

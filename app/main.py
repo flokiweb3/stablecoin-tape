@@ -366,7 +366,13 @@ def _short(addr: str | None) -> str:
 @app.get("/api/snapshot")
 async def snapshot() -> JSONResponse:
     if not API_KEY:
-        raise HTTPException(500, "COINGECKO_API_KEY is not set on the server")
+        return JSONResponse(
+            {
+                "error": "key_not_configured",
+                "message": "COINGECKO_API_KEY is not set on the server. Add it in the Render dashboard under Environment, then the service will redeploy.",
+            },
+            status_code=503,
+        )
     g = await global_stables()
     venues = await solana_venues(g["coins"])
     tape = await trade_tape(venues)

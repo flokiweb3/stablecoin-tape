@@ -3,6 +3,15 @@
 // ?refresh=N (seconds, min 10) overrides the default 30 s refresh
 const REFRESH_MS = Math.max(10, Number(new URLSearchParams(location.search).get("refresh")) || 30) * 1000;
 const $ = (s) => document.querySelector(s);
+function showBanner(msg) {
+  let b = document.getElementById("banner");
+  if (!msg) { if (b) b.remove(); return; }
+  if (!b) {
+    b = document.createElement("div"); b.id = "banner";
+    document.body.insertBefore(b, document.querySelector("header").nextSibling);
+  }
+  b.textContent = msg;
+}
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function usd(v, d = 2) {
